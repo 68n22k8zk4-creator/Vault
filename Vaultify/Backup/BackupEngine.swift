@@ -81,6 +81,7 @@ enum BackupEngine {
         password: String,
         partSize: Int64?,
         cancel: BackupCancellation,
+        handOff: ((URL, Int) throws -> Void)? = nil,
         progress: Progress
     ) throws -> ExportResult {
         let masterKey = SymmetricKey(data: keyData)
@@ -104,6 +105,7 @@ enum BackupEngine {
         let total = readers.reduce(Int64(0)) { $0 + Int64($1.1.plaintextLength) }
 
         let writer = try VLTWriter(directory: directory, baseName: baseName, password: password, partSize: partSize)
+        writer.handOff = handOff
         var summary = baseSummary
         summary.backupID = writer.backupID
         summary.fileCount = readers.count
