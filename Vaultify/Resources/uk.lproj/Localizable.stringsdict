@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>empty.files_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld файл</string>
+			<key>few</key>
+			<string>%ld файли</string>
+			<key>many</key>
+			<string>%ld файлів</string>
+			<key>other</key>
+			<string>%ld файлу</string>
+		</dict>
+	</dict>
+	<key>lock.attempts_left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Невірний код. Залишилася %ld спроба</string>
+			<key>few</key>
+			<string>Невірний код. Залишилося %ld спроби</string>
+			<key>many</key>
+			<string>Невірний код. Залишилося %ld спроб</string>
+			<key>other</key>
+			<string>Невірний код. Залишилося %ld спроби</string>
+		</dict>
+	</dict>
+	<key>security.lock_seconds</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld секунду</string>
+			<key>few</key>
+			<string>%ld секунди</string>
+			<key>many</key>
+			<string>%ld секунд</string>
+			<key>other</key>
+			<string>%ld секунди</string>
+		</dict>
+	</dict>
+	<key>security.lock_minutes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld хвилину</string>
+			<key>few</key>
+			<string>%ld хвилини</string>
+			<key>many</key>
+			<string>%ld хвилин</string>
+			<key>other</key>
+			<string>%ld хвилини</string>
+		</dict>
+	</dict>
+	<key>bk.restored</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Відновлено %ld файл</string>
+			<key>few</key>
+			<string>Відновлено %ld файли</string>
+			<key>many</key>
+			<string>Відновлено %ld файлів</string>
+			<key>other</key>
+			<string>Відновлено %ld файлу</string>
+		</dict>
+	</dict>
+	<key>dup.trash_copies_title</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Перемістити %ld копію до кошика?</string>
+			<key>few</key>
+			<string>Перемістити %ld копії до кошика?</string>
+			<key>many</key>
+			<string>Перемістити %ld копій до кошика?</string>
+			<key>other</key>
+			<string>Перемістити %ld копії до кошика?</string>
+		</dict>
+	</dict>
+	<key>imp.originals_deleted</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>З «Фото» видалено %ld оригінал</string>
+			<key>few</key>
+			<string>З «Фото» видалено %ld оригінали</string>
+			<key>many</key>
+			<string>З «Фото» видалено %ld оригіналів</string>
+			<key>other</key>
+			<string>З «Фото» видалено %ld оригіналу</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,3 @@
+"NSFaceIDUsageDescription" = "Vaultify uses Face ID to unlock your private vault.";
+"NSPhotoLibraryUsageDescription" = "Vaultify removes originals from your library after importing them into the vault, if you turned this on. iOS asks you to confirm every deletion.";
+"NSPhotoLibraryAddUsageDescription" = "Vaultify saves exported photos and videos to your library.";

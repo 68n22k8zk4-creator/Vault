@@ -1,0 +1,3 @@
+"NSFaceIDUsageDescription" = "Vaultify nutzt Face ID, um deinen privaten Tresor zu entsperren.";
+"NSPhotoLibraryUsageDescription" = "Vaultify entfernt Originale nach dem Import in den Tresor aus deiner Mediathek, wenn du das eingeschaltet hast. iOS fragt jedes Mal nach.";
+"NSPhotoLibraryAddUsageDescription" = "Vaultify speichert exportierte Fotos und Videos in deiner Mediathek.";

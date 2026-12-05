@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>empty.files_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld файл</string>
+			<key>few</key>
+			<string>%ld файла</string>
+			<key>many</key>
+			<string>%ld файлов</string>
+			<key>other</key>
+			<string>%ld файла</string>
+		</dict>
+	</dict>
+	<key>lock.attempts_left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Неверный код. Осталась %ld попытка</string>
+			<key>few</key>
+			<string>Неверный код. Осталось %ld попытки</string>
+			<key>many</key>
+			<string>Неверный код. Осталось %ld попыток</string>
+			<key>other</key>
+			<string>Неверный код. Осталось %ld попытки</string>
+		</dict>
+	</dict>
+	<key>security.lock_seconds</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld секунду</string>
+			<key>few</key>
+			<string>%ld секунды</string>
+			<key>many</key>
+			<string>%ld секунд</string>
+			<key>other</key>
+			<string>%ld секунды</string>
+		</dict>
+	</dict>
+	<key>security.lock_minutes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld минуту</string>
+			<key>few</key>
+			<string>%ld минуты</string>
+			<key>many</key>
+			<string>%ld минут</string>
+			<key>other</key>
+			<string>%ld минуты</string>
+		</dict>
+	</dict>
+	<key>bk.restored</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Восстановлен %ld файл</string>
+			<key>few</key>
+			<string>Восстановлено %ld файла</string>
+			<key>many</key>
+			<string>Восстановлено %ld файлов</string>
+			<key>other</key>
+			<string>Восстановлено %ld файла</string>
+		</dict>
+	</dict>
+	<key>dup.trash_copies_title</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Переместить %ld копию в корзину?</string>
+			<key>few</key>
+			<string>Переместить %ld копии в корзину?</string>
+			<key>many</key>
+			<string>Переместить %ld копий в корзину?</string>
+			<key>other</key>
+			<string>Переместить %ld копии в корзину?</string>
+		</dict>
+	</dict>
+	<key>imp.originals_deleted</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Из «Фото» удалён %ld оригинал</string>
+			<key>few</key>
+			<string>Из «Фото» удалено %ld оригинала</string>
+			<key>many</key>
+			<string>Из «Фото» удалено %ld оригиналов</string>
+			<key>other</key>
+			<string>Из «Фото» удалено %ld оригинала</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

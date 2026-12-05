@@ -1,0 +1,119 @@
+name: Vaultify
+
+options:
+  bundleIdPrefix: com.vaultify
+  developmentLanguage: en
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "17.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.10.0"
+    CURRENT_PROJECT_VERSION: "10"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+
+targets:
+  Vaultify:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Vaultify
+        excludes:
+          - "Info.plist"
+    scheme:
+      testTargets:
+        - VaultifyTests
+    settings:
+      base:
+        # Bundle ID задаётся ТОЛЬКО здесь. После первой установки с данными не менять.
+        PRODUCT_BUNDLE_IDENTIFIER: com.vaultify.app
+        PRODUCT_NAME: Vaultify
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_BITCODE: NO
+        ARCHS: arm64
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: ""
+        SWIFT_STRICT_CONCURRENCY: minimal
+        LOCALIZATION_PREFERS_STRING_CATALOGS: NO
+    info:
+      path: Vaultify/Info.plist
+      properties:
+        CFBundleDisplayName: Vaultify
+        CFBundleDevelopmentRegion: en
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, ru, uk, cs, de, pl]
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIRequiredDeviceCapabilities: [arm64]
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIBackgroundModes: [audio]
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoadsInWebContent: true
+        NSFaceIDUsageDescription: "Vaultify uses Face ID to unlock your private vault."
+        NSPhotoLibraryUsageDescription: "Vaultify removes originals from your library after importing them into the vault, if you turned this on. iOS asks you to confirm every deletion."
+        NSPhotoLibraryAddUsageDescription: "Vaultify saves exported photos and videos to your library."
+        LSSupportsOpeningDocumentsInPlace: false
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.vaultify.backup
+            UTTypeDescription: Vaultify Backup
+            UTTypeConformsTo: [public.data, public.content]
+            UTTypeTagSpecification:
+              public.filename-extension: [vlt]
+              public.mime-type: [application/x-vaultify-backup]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Vaultify Backup
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.vaultify.backup]
+          - CFBundleTypeName: Images and Videos
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.image, public.movie, com.compuserve.gif]
+          - CFBundleTypeName: Archives
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.zip-archive]
+          - CFBundleTypeName: Any file
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.data, public.content]
+
+  # Unit tests (crypto, .vef, .vlt, restore path safety, localization). Run on the simulator in the
+  # "vaultify-tests" Codemagic workflow; never part of the IPA.
+  VaultifyTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: VaultifyTests
+    dependencies:
+      - target: Vaultify
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vaultify.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: ""
+        SWIFT_STRICT_CONCURRENCY: minimal
+
