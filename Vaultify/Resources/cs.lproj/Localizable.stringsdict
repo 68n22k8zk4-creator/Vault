@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>empty.files_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld soubor</string>
+			<key>few</key>
+			<string>%ld soubory</string>
+			<key>many</key>
+			<string>%ld souboru</string>
+			<key>other</key>
+			<string>%ld souborů</string>
+		</dict>
+	</dict>
+	<key>lock.attempts_left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Chybný kód. Zbývá %ld pokus</string>
+			<key>few</key>
+			<string>Chybný kód. Zbývají %ld pokusy</string>
+			<key>many</key>
+			<string>Chybný kód. Zbývá %ld pokusu</string>
+			<key>other</key>
+			<string>Chybný kód. Zbývá %ld pokusů</string>
+		</dict>
+	</dict>
+	<key>security.lock_seconds</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld sekundu</string>
+			<key>few</key>
+			<string>%ld sekundy</string>
+			<key>many</key>
+			<string>%ld sekundy</string>
+			<key>other</key>
+			<string>%ld sekund</string>
+		</dict>
+	</dict>
+	<key>security.lock_minutes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld minutu</string>
+			<key>few</key>
+			<string>%ld minuty</string>
+			<key>many</key>
+			<string>%ld minuty</string>
+			<key>other</key>
+			<string>%ld minut</string>
+		</dict>
+	</dict>
+	<key>bk.restored</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Obnoven %ld soubor</string>
+			<key>few</key>
+			<string>Obnoveny %ld soubory</string>
+			<key>many</key>
+			<string>Obnoveno %ld souboru</string>
+			<key>other</key>
+			<string>Obnoveno %ld souborů</string>
+		</dict>
+	</dict>
+	<key>dup.trash_copies_title</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Přesunout %ld kopii do koše?</string>
+			<key>few</key>
+			<string>Přesunout %ld kopie do koše?</string>
+			<key>many</key>
+			<string>Přesunout %ld kopie do koše?</string>
+			<key>other</key>
+			<string>Přesunout %ld kopií do koše?</string>
+		</dict>
+	</dict>
+	<key>imp.originals_deleted</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Z Fotek odstraněn %ld originál</string>
+			<key>few</key>
+			<string>Z Fotek odstraněny %ld originály</string>
+			<key>many</key>
+			<string>Z Fotek odstraněno %ld originálu</string>
+			<key>other</key>
+			<string>Z Fotek odstraněno %ld originálů</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

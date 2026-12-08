@@ -1,0 +1,3 @@
+"NSFaceIDUsageDescription" = "Vaultify používá Face ID k odemčení vašeho trezoru.";
+"NSPhotoLibraryUsageDescription" = "Vaultify po importu do trezoru odstraní originály z knihovny, pokud jste to zapnuli. iOS se na každé smazání zeptá.";
+"NSPhotoLibraryAddUsageDescription" = "Vaultify ukládá exportované fotky a videa do vaší knihovny.";

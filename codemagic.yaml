@@ -1,0 +1,151 @@
+workflows:
+  vaultify-unsigned:
+    name: Vaultify unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      # Pinned so a new Xcode release can't break the build unexpectedly.
+      # Available on Mac mini M2 per docs.codemagic.io/specs-macos/xcode-26-4 (26.4.1).
+      xcode: 26.4
+    scripts:
+      - name: Tool versions
+        script: |
+          xcodebuild -version
+          sw_vers
+      - name: Install XcodeGen
+        script: |
+          which xcodegen || brew install xcodegen
+          xcodegen --version
+      - name: Fetch 18+ model (NSFWDetector, BSD-3, optional)
+        script: |
+          # Open-source on-device model by lovoo (github.com/lovoo/NSFWDetector), used only for auto-sort.
+          # If the download or lookup fails the app is built without it and auto-sort skips the 18+ folder.
+          set +e
+          mkdir -p Vaultify/Resources/ML /tmp/nsfw
+          curl -fsSL -o /tmp/nsfw/src.zip https://github.com/lovoo/NSFWDetector/archive/refs/tags/1.2.0.zip
+          unzip -q -o /tmp/nsfw/src.zip -d /tmp/nsfw
+          MODEL=$(find /tmp/nsfw -name "*.mlmodel" | head -1)
+          if [ -n "$MODEL" ]; then
+            cp "$MODEL" Vaultify/Resources/ML/NSFWClassifier.mlmodel
+            LICENSE_FILE=$(find /tmp/nsfw -maxdepth 2 -name "LICENSE*" | head -1)
+            [ -n "$LICENSE_FILE" ] && cp "$LICENSE_FILE" Vaultify/Resources/ML/NSFWDetector-LICENSE.txt
+            echo "18+ model added: $MODEL"
+          else
+            echo "WARNING: 18+ model not found, building without it"
+          fi
+          exit 0
+      - name: Generate Xcode project
+        script: |
+          xcodegen generate --spec project.yml
+      - name: Build unsigned archive
+        script: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild archive \
+            -project Vaultify.xcodeproj \
+            -scheme Vaultify \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/Vaultify.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            2>&1 | tee build/xcodebuild.log
+      - name: Package IPA
+        script: |
+          set -e
+          APP="build/Vaultify.xcarchive/Products/Applications/Vaultify.app"
+          test -d "$APP"
+          rm -rf build/Payload
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          cd build
+          zip -qry Vaultify.ipa Payload
+          ls -lh Vaultify.ipa
+      - name: Verify bundle for GBox
+        script: |
+          set -e
+          APP="build/Payload/Vaultify.app"
+          echo "--- Info.plist ---"
+          plutil -p "$APP/Info.plist" | grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion|MinimumOSVersion|CFBundleExecutable"
+          echo "--- Architectures ---"
+          lipo -info "$APP/Vaultify"
+          echo "--- Signature (expected: none) ---"
+          if [ -d "$APP/_CodeSignature" ]; then echo "WARNING: _CodeSignature present"; else echo "OK: unsigned"; fi
+          echo "--- Extensions (expected: none) ---"
+          ls "$APP/PlugIns" 2>/dev/null || echo "OK: no PlugIns"
+          echo "--- Localizations ---"
+          ls -d "$APP"/*.lproj
+    artifacts:
+      - build/Vaultify.ipa
+      - build/xcodebuild.log
+
+  vaultify-tests:
+    name: Vaultify unit tests (simulator)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: 26.4
+    scripts:
+      - name: Tool versions
+        script: |
+          xcodebuild -version
+          xcrun simctl list runtimes | grep -i ios || true
+      - name: Install XcodeGen
+        script: |
+          which xcodegen || brew install xcodegen
+      - name: Fetch 18+ model (NSFWDetector, BSD-3, optional)
+        script: |
+          # Open-source on-device model by lovoo (github.com/lovoo/NSFWDetector), used only for auto-sort.
+          # If the download or lookup fails the app is built without it and auto-sort skips the 18+ folder.
+          set +e
+          mkdir -p Vaultify/Resources/ML /tmp/nsfw
+          curl -fsSL -o /tmp/nsfw/src.zip https://github.com/lovoo/NSFWDetector/archive/refs/tags/1.2.0.zip
+          unzip -q -o /tmp/nsfw/src.zip -d /tmp/nsfw
+          MODEL=$(find /tmp/nsfw -name "*.mlmodel" | head -1)
+          if [ -n "$MODEL" ]; then
+            cp "$MODEL" Vaultify/Resources/ML/NSFWClassifier.mlmodel
+            LICENSE_FILE=$(find /tmp/nsfw -maxdepth 2 -name "LICENSE*" | head -1)
+            [ -n "$LICENSE_FILE" ] && cp "$LICENSE_FILE" Vaultify/Resources/ML/NSFWDetector-LICENSE.txt
+            echo "18+ model added: $MODEL"
+          else
+            echo "WARNING: 18+ model not found, building without it"
+          fi
+          exit 0
+      - name: Generate Xcode project
+        script: |
+          xcodegen generate --spec project.yml
+      - name: Pick a simulator
+        script: |
+          set -e
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)["devices"]
+          runtimes = sorted((r for r in data if "iOS" in r), key=lambda r: [int(x) for x in r.split("iOS-")[-1].split("-")])
+          for runtime in reversed(runtimes):
+              phones = [d for d in data[runtime] if d["name"].startswith("iPhone")]
+              if phones:
+                  print(phones[0]["udid"]); break
+          ')
+          test -n "$UDID"
+          echo "Simulator: $UDID"
+          echo "SIM_UDID=$UDID" >> $CM_ENV
+      - name: Run tests
+        script: |
+          set -o pipefail
+          mkdir -p build
+          # Simulator only: ad-hoc signature ("-"), no certificate or team involved.
+          xcodebuild test \
+            -project Vaultify.xcodeproj \
+            -scheme Vaultify \
+            -configuration Debug \
+            -destination "id=$SIM_UDID" \
+            -resultBundlePath build/VaultifyTests.xcresult \
+            CODE_SIGNING_ALLOWED=YES \
+            CODE_SIGN_IDENTITY="-" \
+            2>&1 | tee build/xcodebuild-tests.log
+    artifacts:
+      - build/xcodebuild-tests.log
+      - build/VaultifyTests.xcresult
+

@@ -1,0 +1,3 @@
+"NSFaceIDUsageDescription" = "Vaultify używa Face ID do odblokowania Twojego sejfu.";
+"NSPhotoLibraryUsageDescription" = "Vaultify usuwa oryginały z biblioteki po zaimportowaniu do sejfu, jeśli to włączysz. iOS za każdym razem prosi o potwierdzenie.";
+"NSPhotoLibraryAddUsageDescription" = "Vaultify zapisuje wyeksportowane zdjęcia i filmy w Twojej bibliotece.";

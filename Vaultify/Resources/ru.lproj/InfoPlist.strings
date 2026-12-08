@@ -1,0 +1,3 @@
+"NSFaceIDUsageDescription" = "Vaultify использует Face ID для разблокировки вашего хранилища.";
+"NSPhotoLibraryUsageDescription" = "Vaultify удаляет оригиналы из медиатеки после импорта в хранилище, если вы это включили. iOS каждый раз просит подтвердить удаление.";
+"NSPhotoLibraryAddUsageDescription" = "Vaultify сохраняет экспортированные фото и видео в вашу медиатеку.";

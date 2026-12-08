@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>empty.files_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld plik</string>
+			<key>few</key>
+			<string>%ld pliki</string>
+			<key>many</key>
+			<string>%ld plików</string>
+			<key>other</key>
+			<string>%ld pliku</string>
+		</dict>
+	</dict>
+	<key>lock.attempts_left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Błędny kod. Została %ld próba</string>
+			<key>few</key>
+			<string>Błędny kod. Zostały %ld próby</string>
+			<key>many</key>
+			<string>Błędny kod. Zostało %ld prób</string>
+			<key>other</key>
+			<string>Błędny kod. Zostało %ld próby</string>
+		</dict>
+	</dict>
+	<key>security.lock_seconds</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld sekundę</string>
+			<key>few</key>
+			<string>%ld sekundy</string>
+			<key>many</key>
+			<string>%ld sekund</string>
+			<key>other</key>
+			<string>%ld sekundy</string>
+		</dict>
+	</dict>
+	<key>security.lock_minutes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld minutę</string>
+			<key>few</key>
+			<string>%ld minuty</string>
+			<key>many</key>
+			<string>%ld minut</string>
+			<key>other</key>
+			<string>%ld minuty</string>
+		</dict>
+	</dict>
+	<key>bk.restored</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Przywrócono %ld plik</string>
+			<key>few</key>
+			<string>Przywrócono %ld pliki</string>
+			<key>many</key>
+			<string>Przywrócono %ld plików</string>
+			<key>other</key>
+			<string>Przywrócono %ld pliku</string>
+		</dict>
+	</dict>
+	<key>dup.trash_copies_title</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Przenieść %ld kopię do kosza?</string>
+			<key>few</key>
+			<string>Przenieść %ld kopie do kosza?</string>
+			<key>many</key>
+			<string>Przenieść %ld kopii do kosza?</string>
+			<key>other</key>
+			<string>Przenieść %ld kopii do kosza?</string>
+		</dict>
+	</dict>
+	<key>imp.originals_deleted</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Usunięto %ld oryginał ze Zdjęć</string>
+			<key>few</key>
+			<string>Usunięto %ld oryginały ze Zdjęć</string>
+			<key>many</key>
+			<string>Usunięto %ld oryginałów ze Zdjęć</string>
+			<key>other</key>
+			<string>Usunięto %ld oryginału ze Zdjęć</string>
+		</dict>
+	</dict>
+</dict>
+</plist>
